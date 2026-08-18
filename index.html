@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Gastos Pessoais</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💰 Painel de Gastos Pessoais</h1>
+      <p class="subtitle">Controle seus gastos mensais por categoria</p>
+    </header>
+
+    <section class="card" id="budget-card">
+      <h2>Orçamento Mensal</h2>
+      <form id="budget-form">
+        <input type="number" id="budget-input" min="0" step="0.01" placeholder="Digite o orçamento mensal (R$)" required>
+        <button type="submit">Salvar Orçamento</button>
+      </form>
+    </section>
+
+    <section class="card" id="summary-card">
+      <h2>Resumo do Mês</h2>
+      <div class="summary-values">
+        <span id="summary-spent">R$ 0,00</span>
+        <span class="summary-of">de</span>
+        <span id="summary-budget">R$ 0,00</span>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="summary-progress"></div>
+      </div>
+      <p class="summary-percent" id="summary-percent-text"></p>
+    </section>
+
+    <section class="card" id="categories-card">
+      <h2>Gastos por Categoria</h2>
+      <div id="categories-list" class="categories-list"></div>
+    </section>
+
+    <section class="card" id="expense-form-card">
+      <h2>Novo Gasto</h2>
+      <form id="expense-form">
+        <div class="form-row">
+          <input type="text" id="expense-desc" placeholder="Descrição" required>
+          <select id="expense-category" required>
+            <option value="Alimentação">Alimentação</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Outros">Outros</option>
+          </select>
+          <input type="number" id="expense-value" min="0.01" step="0.01" placeholder="Valor (R$)" required>
+        </div>
+        <button type="submit">Adicionar Gasto</button>
+      </form>
+    </section>
+
+    <section class="card" id="expenses-card">
+      <h2>Gastos do Mês</h2>
+      <ul id="expenses-list" class="expenses-list"></ul>
+      <p id="empty-state" class="empty-state">Nenhum gasto cadastrado este mês.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
